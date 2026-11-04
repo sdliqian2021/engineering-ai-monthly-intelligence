@@ -1,40 +1,40 @@
 ---
 layout: default
-title: Home
-description: Monthly public-source literature review on AI in engineering work, modeling, simulation, and Digital Twins.
+title: 首页
+description: 工程工作、建模、仿真与数字孪生中的 AI 公开来源月度文献综述。
+lang: zh-CN
 nav: engineering_ai
 ---
 
 {% assign monthly_reports = site.pages | where: "content_type", "monthly_report" | sort: "period_end" | reverse %}
+{% assign chinese_reports = monthly_reports | where: "lang", "zh-CN" %}
 
 <header class="blog-intro">
-  <h1>Engineering AI Intelligence</h1>
+  <h1>工程 AI 情报</h1>
   <div class="intro-notes">
-    <p>Monthly public-source literature review of AI in engineering software, modeling and simulation, Digital Twins, industrial applications, research, standards, and technical projects. The collection remains deliberately broad rather than imposing a fixed classification system, with particular attention to modeling, simulation, and work connected with physical-system engineering. Read more about the scope and source approach on the <a href="{{ site.engineering_ai_url }}/about.html">About page</a>.</p>
+    <p>本项目每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。当前阶段保持开放收集，不预设固定分类体系，并持续关注与物理系统工程相关的建模、仿真和验证工作。范围与来源方法见<a href="{{ '/zh/about.html' | relative_url }}">关于页面</a>。</p>
+    <p lang="en">Monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
   </div>
 </header>
 
 <section class="post-section" aria-labelledby="monthly-title">
-  <h2 id="monthly-title">Monthly intelligence</h2>
+  <h2 id="monthly-title">月度情报</h2>
   <div class="post-list">
-    {% for report in monthly_reports %}
+    {% for report in chinese_reports %}
       <article class="post-preview">
-        {% assign start_month = report.period_start | date: "%B" %}
-        {% assign end_month = report.period_end | date: "%B" %}
-        {% assign start_year = report.period_start | date: "%Y" %}
-        {% assign end_year = report.period_end | date: "%Y" %}
         <h3><a href="{{ report.url | relative_url }}">{{ report.title }}</a></h3>
-        <p class="post-meta">
-          {% if start_year != end_year %}
-            {{ report.period_start | date: "%B %-d, %Y" }}–{{ report.period_end | date: "%B %-d, %Y" }}
-          {% elsif start_month == end_month %}
-            {{ report.period_start | date: "%B %-d" }}–{{ report.period_end | date: "%-d, %Y" }}
-          {% else %}
-            {{ report.period_start | date: "%B %-d" }}–{{ report.period_end | date: "%B %-d, %Y" }}
-          {% endif %}
-          · {{ report.story_count }} stories
-        </p>
+        <p class="report-languages"><a lang="zh-CN" href="{{ report.url | relative_url }}">中文</a><span aria-hidden="true">|</span><a lang="en" href="{{ report.translation_url | relative_url }}">English</a></p>
+        <p class="post-meta">{{ report.period_start | date: "%Y-%m-%d" }}–{{ report.period_end | date: "%Y-%m-%d" }} · {{ report.story_count }} 篇资料</p>
       </article>
+    {% endfor %}
+    {% for report in monthly_reports %}
+      {% unless report.translation_key %}
+        <article class="post-preview" lang="{{ report.lang | default: 'en' }}">
+          <h3><a href="{{ report.url | relative_url }}">{{ report.title }}</a></h3>
+          <p class="report-languages"><a href="{{ report.url | relative_url }}">English</a></p>
+          <p class="post-meta">{{ report.period_start | date: "%Y-%m-%d" }}–{{ report.period_end | date: "%Y-%m-%d" }} · {{ report.story_count }} stories</p>
+        </article>
+      {% endunless %}
     {% endfor %}
   </div>
 </section>

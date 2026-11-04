@@ -2,6 +2,9 @@
 layout: default
 title: About
 description: Why Engineering AI Intelligence exists and how its open literature-review approach works.
+lang: en
+translation_key: engineering-ai-about
+translation_url: /zh/about.html
 nav: about
 page_class: article-page
 ---
