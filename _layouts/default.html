@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>{% if page.title and page.title != "Home" and page.title != "首页" %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+    {% if page_lang == 'zh-CN' %}{% assign site_title = site.title_zh | default: site.title %}{% else %}{% assign site_title = site.title %}{% endif %}
+    <title>{% if page.title and page.title != "Home" and page.title != "首页" %}{{ page.title }} · {% endif %}{{ site_title }}</title>
     <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
     <link rel="canonical" href="{{ page.url | absolute_url }}">
     <link rel="alternate" hreflang="{{ page_lang }}" href="{{ page.url | absolute_url }}">
@@ -22,7 +23,7 @@
 
     <header class="site-header">
       <div class="page-width header-inner">
-        <a class="site-name" href="{{ site.primary_site_url }}/">Qian Li's Notes</a>
+        <a class="site-name" href="{{ site.primary_site_url }}/">{% if page_lang == 'zh-CN' %}Qian 的博客{% else %}Qian Li's Notes{% endif %}</a>
         <nav class="site-nav" aria-label="{% if page_lang == 'zh-CN' %}主导航{% else %}Primary navigation{% endif %}">
           <a href="{{ site.primary_site_url }}/#technical-essays">{% if page_lang == 'zh-CN' %}技术随笔{% else %}Technical thoughts{% endif %}</a>
           <a href="{{ site.tire_intelligence_url }}/">{% if page_lang == 'zh-CN' %}轮胎情报{% else %}Tire intelligence{% endif %}</a>
