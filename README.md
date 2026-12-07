@@ -17,10 +17,10 @@ The home page gathers all Industrial-AI-related technical thoughts — the
 author's own analysis, the most important part of this site — above the
 monthly report list. The list is driven by `_data/related_essays.json`; the
 essays themselves are published on the main blog. When a new related essay is
-published there, add a matching entry here with `date`,
-`title_zh`/`url_zh`/`description_zh` (when a Chinese page exists), and
-`title_en`/`url_en` (plus `description_en` for English-only legacy essays).
-URLs are root-relative main-site paths such as `/zh/posts/example.html`.
+published there, add a matching entry here with `date`, `title_zh`, `url_zh`,
+`description_zh`, and the English companion's `title_en`/`url_en`; every
+listed essay is a Chinese-first bilingual pair. URLs are root-relative
+main-site paths such as `/zh/posts/example.html`.
 
 Each accepted edition is a Chinese and English pair with a shared
 `translation_key`, reciprocal translation URLs, and matching story identity,
