@@ -19,4 +19,6 @@ Digital Twin is observed broadly across products, assets, processes, factories, 
 
 The public monthly report follows a literature-review format. Each entry gives the publication date and organization, a concise description of what the source reports, and direct links. Detailed evidence assessments, candidate classifications, rejected materials, coverage logs, and follow-up questions remain in the private research record rather than appearing in the public article.
 
+The site's home page gathers all Industrial-AI-related technical thoughts—my own analysis and judgment, the most important part of this site—followed by the monthly collected literature. The essays themselves are published on the [main blog]({{ site.primary_site_url }}/), which collects my technical thoughts across all areas.
+
 [Browse the monthly intelligence reports]({{ site.engineering_ai_url }}/)

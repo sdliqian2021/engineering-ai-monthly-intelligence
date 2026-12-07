@@ -12,10 +12,31 @@ nav: engineering_ai
 <header class="blog-intro">
   <h1>工程 AI 情报</h1>
   <div class="intro-notes">
-    <p>本项目每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。当前阶段保持开放收集，不预设固定分类体系，并持续关注与物理系统工程相关的建模、仿真和验证工作。范围与来源方法见<a href="{{ '/zh/about.html' | relative_url }}">关于页面</a>。</p>
-    <p lang="en">Monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
+    <p>本页首先汇集与工业 AI、工程仿真和数字孪生相关的全部技术随想——我自己的分析与判断，也是本站最重要的部分；随后是每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。当前阶段保持开放收集，不预设固定分类体系，并持续关注与物理系统工程相关的建模、仿真和验证工作。范围与来源方法见<a href="{{ '/zh/about.html' | relative_url }}">关于页面</a>。</p>
+    <p lang="en">All Industrial-AI-related technical thoughts — the author's own analysis — come first, followed by the monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
   </div>
 </header>
+
+<section class="post-section" aria-labelledby="essays-title">
+  <h2 id="essays-title">技术随想</h2>
+  <p>与工业 AI、工程仿真和数字孪生相关的全部技术随想，发表于<a href="{{ site.primary_site_url }}/">主博客</a>。</p>
+  <div class="post-list">
+    {% for essay in site.data.related_essays %}
+      <article class="post-preview">
+        {% if essay.url_zh %}
+          <h3><a href="{{ site.primary_site_url }}{{ essay.url_zh }}">{{ essay.title_zh }}</a></h3>
+          <p class="report-languages"><a lang="zh-CN" href="{{ site.primary_site_url }}{{ essay.url_zh }}">中文</a><span aria-hidden="true">|</span><a lang="en" href="{{ site.primary_site_url }}{{ essay.url_en }}">English</a></p>
+          {% if essay.description_zh %}<p>{{ essay.description_zh }}</p>{% endif %}
+        {% else %}
+          <h3 lang="en"><a href="{{ site.primary_site_url }}{{ essay.url_en }}">{{ essay.title_en }}</a></h3>
+          <p class="report-languages"><a lang="en" href="{{ site.primary_site_url }}{{ essay.url_en }}">English</a></p>
+          {% if essay.description_en %}<p lang="en">{{ essay.description_en }}</p>{% endif %}
+        {% endif %}
+        <p class="post-meta">{{ essay.date }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
 
 <section class="post-section" aria-labelledby="monthly-title">
   <h2 id="monthly-title">月度情报</h2>
