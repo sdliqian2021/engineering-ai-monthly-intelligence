@@ -1,4 +1,5 @@
 {% assign page_lang = page.lang | default: site.lang | default: 'en' %}
+{% if page_lang == 'zh-CN' %}{% assign home_path = '/zh/' %}{% else %}{% assign home_path = '/' %}{% endif %}
 <!doctype html>
 <html lang="{{ page_lang }}">
   <head>
@@ -23,11 +24,11 @@
 
     <header class="site-header">
       <div class="page-width header-inner">
-        <a class="site-name" href="{{ site.primary_site_url }}/">{% if page_lang == 'zh-CN' %}Qian 的博客{% else %}Qian Li's Notes{% endif %}</a>
+        <a class="site-name" href="{{ site.primary_site_url }}{{ home_path }}">{% if page_lang == 'zh-CN' %}Qian 的博客{% else %}Qian Li's Notes{% endif %}</a>
         <nav class="site-nav" aria-label="{% if page_lang == 'zh-CN' %}主导航{% else %}Primary navigation{% endif %}">
-          <a href="{{ site.primary_site_url }}/#technical-essays">{% if page_lang == 'zh-CN' %}技术随想{% else %}Technical thoughts{% endif %}</a>
-          <a href="{{ site.tire_intelligence_url }}/">{% if page_lang == 'zh-CN' %}轮胎情报{% else %}Tire intelligence{% endif %}</a>
-          <a href="{{ site.engineering_ai_url }}/"{% if page.nav != "about" %} aria-current="page"{% endif %}>{% if page_lang == 'zh-CN' %}工程 AI{% else %}Engineering AI{% endif %}</a>
+          <a href="{{ site.primary_site_url }}{{ home_path }}#technical-essays">{% if page_lang == 'zh-CN' %}技术随想{% else %}Technical thoughts{% endif %}</a>
+          <a href="{{ site.tire_intelligence_url }}{{ home_path }}">{% if page_lang == 'zh-CN' %}轮胎情报{% else %}Tire intelligence{% endif %}</a>
+          <a href="{{ site.engineering_ai_url }}{{ home_path }}"{% if page.nav != "about" %} aria-current="page"{% endif %}>{% if page_lang == 'zh-CN' %}工程 AI{% else %}Engineering AI{% endif %}</a>
           <a href="{% if page_lang == 'zh-CN' %}{{ site.primary_site_url }}/zh/projects.html{% else %}{{ site.primary_site_url }}/projects.html{% endif %}">{% if page_lang == 'zh-CN' %}开源项目{% else %}Open projects{% endif %}</a>
           <a href="{% if page_lang == 'zh-CN' %}{{ '/zh/about.html' | relative_url }}{% else %}{{ '/about.html' | relative_url }}{% endif %}"{% if page.nav == "about" %} aria-current="page"{% endif %}>{% if page_lang == 'zh-CN' %}关于{% else %}About{% endif %}</a>
         </nav>
@@ -37,9 +38,9 @@
     {% if page.translation_url %}
       <div class="page-width language-switch" aria-label="{% if page_lang == 'zh-CN' %}语言切换{% else %}Language switch{% endif %}">
         {% if page_lang == 'zh-CN' %}
-          <span aria-current="page">中文</span><span aria-hidden="true">|</span><a lang="en" href="{{ page.translation_url | relative_url }}">English</a>
+          <a lang="en" href="{{ page.translation_url | relative_url }}">English</a><span aria-hidden="true">|</span><span aria-current="page">中文</span>
         {% else %}
-          <a lang="zh-CN" href="{{ page.translation_url | relative_url }}">中文</a><span aria-hidden="true">|</span><span aria-current="page">English</span>
+          <span aria-current="page">English</span><span aria-hidden="true">|</span><a lang="zh-CN" href="{{ page.translation_url | relative_url }}">中文</a>
         {% endif %}
       </div>
     {% endif %}

@@ -1,36 +1,42 @@
 ---
 layout: default
-title: 首页
-description: 工程工作、建模、仿真与数字孪生中的 AI 公开来源月度文献综述。
-lang: zh-CN
+title: Home
+description: Monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.
+lang: en
+translation_key: engineering-ai-home
+translation_url: /zh/
 nav: engineering_ai
 ---
 
 {% assign monthly_reports = site.pages | where: "content_type", "monthly_report" | sort: "period_end" | reverse %}
-{% assign chinese_reports = monthly_reports | where: "lang", "zh-CN" %}
+{% assign english_reports = monthly_reports | where: "lang", "en" %}
 
 <header class="blog-intro">
-  <h1>工程 AI 情报</h1>
+  <h1>Engineering AI Intelligence</h1>
   <div class="intro-notes">
-    <p>本页首先汇集与工业 AI、工程仿真和数字孪生相关的全部技术随想——我自己的分析与判断，也是本站最重要的部分；随后是每月综述工程软件、建模与仿真、数字孪生、工业应用、科研、标准和技术项目中的公开 AI 资料。当前阶段保持开放收集，不预设固定分类体系，并持续关注与物理系统工程相关的建模、仿真和验证工作。范围与来源方法见<a href="{{ '/zh/about.html' | relative_url }}">关于页面</a>。</p>
-    <p lang="en">All Industrial-AI-related technical thoughts — the author's own analysis — come first, followed by the monthly public-source literature review of AI in engineering work, modeling, simulation, and Digital Twins.</p>
+    <p>This page first gathers all Industrial-AI-related technical thoughts — my own analysis and judgment, the most important part of this site — followed by the monthly public-source literature review of AI in engineering software, modeling and simulation, Digital Twins, industrial applications, research, standards, and technical projects. The collection stays open at this stage without a fixed taxonomy, with sustained attention to modeling, simulation, and validation work for physical systems. See the <a href="{{ '/about.html' | relative_url }}">About page</a> for scope and source methods.</p>
+    <p lang="zh-CN">所有内容先以中文写作，再同步发布 English 版本。中文读者可以通过页面顶部的语言切换进入<a href="{{ '/zh/' | relative_url }}">中文首页</a>。</p>
   </div>
 </header>
 
 <section class="post-section" aria-labelledby="essays-title">
-  <h2 id="essays-title">技术随想</h2>
-  <p>与工业 AI、工程仿真和数字孪生相关的全部技术随想，发表于<a href="{{ site.primary_site_url }}/">主博客</a>。</p>
+  <h2 id="essays-title">Technical thoughts</h2>
+  <p>All technical thoughts related to Industrial AI, engineering simulation, and digital twins, published on the <a href="{{ site.primary_site_url }}/">main blog</a>.</p>
   <div class="post-list">
     {% for essay in site.data.related_essays %}
       <article class="post-preview">
-        {% if essay.url_zh %}
-          <h3><a href="{{ site.primary_site_url }}{{ essay.url_zh }}">{{ essay.title_zh }}</a></h3>
-          <p class="report-languages"><a lang="zh-CN" href="{{ site.primary_site_url }}{{ essay.url_zh }}">中文</a><span aria-hidden="true">|</span><a lang="en" href="{{ site.primary_site_url }}{{ essay.url_en }}">English</a></p>
-          {% if essay.description_zh %}<p>{{ essay.description_zh }}</p>{% endif %}
+        {% if essay.url_en %}
+          <h3><a href="{{ site.primary_site_url }}{{ essay.url_en }}">{{ essay.title_en }}</a></h3>
+          {% if essay.url_zh %}
+            <p class="report-languages"><a lang="en" href="{{ site.primary_site_url }}{{ essay.url_en }}">English</a><span aria-hidden="true">|</span><a lang="zh-CN" href="{{ site.primary_site_url }}{{ essay.url_zh }}">中文</a></p>
+          {% else %}
+            <p class="report-languages"><a lang="en" href="{{ site.primary_site_url }}{{ essay.url_en }}">English</a></p>
+          {% endif %}
+          {% if essay.description_en %}<p>{{ essay.description_en }}</p>{% endif %}
         {% else %}
-          <h3 lang="en"><a href="{{ site.primary_site_url }}{{ essay.url_en }}">{{ essay.title_en }}</a></h3>
-          <p class="report-languages"><a lang="en" href="{{ site.primary_site_url }}{{ essay.url_en }}">English</a></p>
-          {% if essay.description_en %}<p lang="en">{{ essay.description_en }}</p>{% endif %}
+          <h3 lang="zh-CN"><a href="{{ site.primary_site_url }}{{ essay.url_zh }}">{{ essay.title_zh }}</a></h3>
+          <p class="report-languages"><a lang="zh-CN" href="{{ site.primary_site_url }}{{ essay.url_zh }}">中文</a></p>
+          {% if essay.description_zh %}<p lang="zh-CN">{{ essay.description_zh }}</p>{% endif %}
         {% endif %}
         <p class="post-meta">{{ essay.date }}</p>
       </article>
@@ -39,21 +45,25 @@ nav: engineering_ai
 </section>
 
 <section class="post-section" aria-labelledby="monthly-title">
-  <h2 id="monthly-title">月度情报</h2>
+  <h2 id="monthly-title">Monthly intelligence</h2>
   <div class="post-list">
-    {% for report in chinese_reports %}
+    {% for report in english_reports %}
       <article class="post-preview">
         <h3><a href="{{ report.url | relative_url }}">{{ report.title }}</a></h3>
-        <p class="report-languages"><a lang="zh-CN" href="{{ report.url | relative_url }}">中文</a><span aria-hidden="true">|</span><a lang="en" href="{{ report.translation_url | relative_url }}">English</a></p>
-        <p class="post-meta">{{ report.period_start | date: "%Y-%m-%d" }}–{{ report.period_end | date: "%Y-%m-%d" }} · {{ report.story_count }} 篇资料</p>
+        {% if report.translation_url %}
+          <p class="report-languages"><a lang="en" href="{{ report.url | relative_url }}">English</a><span aria-hidden="true">|</span><a lang="zh-CN" href="{{ report.translation_url | relative_url }}">中文</a></p>
+        {% else %}
+          <p class="report-languages"><a lang="en" href="{{ report.url | relative_url }}">English</a></p>
+        {% endif %}
+        <p class="post-meta">{{ report.period_start | date: "%Y-%m-%d" }}–{{ report.period_end | date: "%Y-%m-%d" }} · {{ report.story_count }} stories</p>
       </article>
     {% endfor %}
     {% for report in monthly_reports %}
-      {% unless report.translation_key %}
+      {% unless report.translation_key or report.lang == "en" %}
         <article class="post-preview" lang="{{ report.lang | default: 'en' }}">
           <h3><a href="{{ report.url | relative_url }}">{{ report.title }}</a></h3>
-          <p class="report-languages"><a href="{{ report.url | relative_url }}">English</a></p>
-          <p class="post-meta">{{ report.period_start | date: "%Y-%m-%d" }}–{{ report.period_end | date: "%Y-%m-%d" }} · {{ report.story_count }} stories</p>
+          <p class="report-languages"><a href="{{ report.url | relative_url }}">{% if report.lang == "zh-CN" %}中文{% else %}English{% endif %}</a></p>
+          <p class="post-meta">{{ report.period_start | date: "%Y-%m-%d" }}–{{ report.period_end | date: "%Y-%m-%d" }} · {{ report.story_count }} {% if report.lang == "zh-CN" %}篇资料{% else %}stories{% endif %}</p>
         </article>
       {% endunless %}
     {% endfor %}

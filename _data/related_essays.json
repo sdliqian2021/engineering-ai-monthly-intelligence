@@ -5,6 +5,7 @@
     "description_zh": "讨论“设计态轮胎模型（as-designed tire model）”与“制造态轮胎模型（as-built tire model）”时，人们很容易把它理解为两种相互竞争的建模理念。这个框架过于简单。",
     "url_zh": "/zh/posts/02-ai-physics-based-tire-simulations.html",
     "title_en": "There Is No Single \"Tire Model\": A Digital Tire Architecture from Cured Design Intent to In-Service Reality",
+    "description_en": "The \"as-designed tire model\" and the \"as-built tire model\" are often treated as two competing modeling philosophies. That framing is too simple.",
     "url_en": "/posts/02-ai-physics-based-tire-simulations.html"
   },
   {
@@ -13,6 +14,7 @@
     "description_zh": "分析工业 AI 从概念验证走向生产时遇到的数据、信任与系统演变问题，以及“死数据”如何阻碍规模化。",
     "url_zh": "/zh/posts/08-industrial-ai-scaling-gap.html",
     "title_en": "Why Industrial AI Is Hard to Scale: From Proof of Concept to Production Value",
+    "description_en": "Analyzes the data, trust, and system-evolution problems industrial AI meets on the way from proof of concept to production, and how \"dead data\" blocks scaling.",
     "url_en": "/posts/08-industrial-ai-scaling-gap.html"
   },
   {
@@ -21,6 +23,7 @@
     "description_zh": "定义流程数字孪生，并说明为什么工业 AI 应先建立流程状态、约束、决策和反馈闭环。",
     "url_zh": "/zh/posts/09-process-digital-twin-for-industrial-ai.html",
     "title_en": "The Process Digital Twin: What It Is, and Why Industrial AI Should Build It First",
+    "description_en": "Defines the process digital twin and explains why industrial AI should first establish a closed loop of process state, constraints, decisions, and feedback.",
     "url_en": "/posts/09-process-digital-twin-for-industrial-ai.html"
   },
   {
@@ -29,6 +32,7 @@
     "description_zh": "给出可治理工业 AI 代理的架构：由 LLM 负责推理，数字孪生维护状态与约束，软件和人控制执行。",
     "url_zh": "/zh/posts/10-governed-industrial-ai-agents.html",
     "title_en": "Governable Industrial AI Agents: How to Divide Responsibility Between the LLM, the Digital Twin, and People",
+    "description_en": "Presents an architecture for governable industrial AI agents: the LLM handles reasoning, the digital twin maintains state and constraints, and software and humans control execution.",
     "url_en": "/posts/10-governed-industrial-ai-agents.html"
   },
   {
@@ -37,6 +41,7 @@
     "description_zh": "仿真不会简单消灭物理测试，而是把测试资源转向模型校准、可信度验证、边界确认和高信息量试验。",
     "url_zh": "/zh/posts/07-simulation-physical-testing-and-validation.html",
     "title_en": "Engineering Simulation and Physical Testing: Why They Are Not Enemies",
+    "description_en": "Simulation does not simply eliminate physical testing; it redirects testing resources toward model calibration, credibility validation, boundary confirmation, and high-information experiments.",
     "url_en": "/posts/07-simulation-physical-testing-and-validation.html"
   },
   {
@@ -45,6 +50,7 @@
     "description_zh": "解释工业 AI 与业务 AI 的区别，并说明物理系统、工程约束、验证证据和责任边界为何决定其定义。",
     "url_zh": "/zh/posts/industrial-ai-and-digital-twins.html",
     "title_en": "What Is Industrial AI: From Business Automation to Decisions on Physical Systems",
+    "description_en": "Explains the difference between industrial AI and business AI, and why physical systems, engineering constraints, validation evidence, and the boundaries of accountability determine the definition.",
     "url_en": "/posts/industrial-ai-and-digital-twins.html"
   },
   {
@@ -53,6 +59,7 @@
     "description_zh": "AI 自动化会不断移动常规与异常的边界；工业组织需要重新设计长尾异常、人工接管和责任机制。",
     "url_zh": "/zh/posts/ai-humans-simulation-and-physical-testing.html",
     "title_en": "Industrial AI and the Long Tail: Why Senior Engineers Still Matter",
+    "description_en": "AI automation will keep shifting the boundary between routine and exception; industrial organizations need to redesign their mechanisms for long-tail anomalies, human takeover, and accountability.",
     "url_en": "/posts/ai-humans-simulation-and-physical-testing.html"
   }
 ]
